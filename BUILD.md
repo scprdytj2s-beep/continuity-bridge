@@ -18,6 +18,18 @@ On an Intel Mac:
 ```
 Produces: `ContinuityBridge-Intel-X.Y.Z.dmg`
 
+#### Intel-build op Apple Silicon
+`./build-intel.sh` werkt ook op een M-Mac: hij bouwt dan via Rosetta met een
+x86_64-venv in `~/cb-build-venv-x86` (andere plek: `CB_X86_VENV=...`). Eenmalig opzetten:
+```bash
+uv python install cpython-3.13-macos-x86_64-none
+P=$(uv python find cpython-3.13-macos-x86_64-none)
+arch -x86_64 "$P" -m venv ~/cb-build-venv-x86
+arch -x86_64 ~/cb-build-venv-x86/bin/python -m pip install pyinstaller==6.20.0 pdfplumber==0.11.9 \
+  pillow==12.2.0 certifi pyavb==1.4.0 pyobjc-core==12.1 pyobjc-framework-Cocoa==12.1 cryptography==46.0.7
+```
+`cryptography` staat vast op 46.0.7: de x86_64-wheel van 51.x crasht bij importeren.
+
 ### Windows
 On a Windows machine with Python 3.13+:
 ```batch

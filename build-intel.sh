@@ -8,8 +8,24 @@ TAG="v${VERSION}"
 
 echo "Building Continuity Bridge v${VERSION} for Intel..."
 
-# Build
-pyinstaller -y --clean continuity_bridge.spec
+# Build. Op een Apple Silicon Mac via Rosetta met een x86_64-venv
+# (eenmalig opzetten, zie BUILD.md → "Intel-build op Apple Silicon").
+if [ "$(uname -m)" = "arm64" ]; then
+  X86_VENV="${CB_X86_VENV:-$HOME/cb-build-venv-x86}"
+  if [ ! -x "$X86_VENV/bin/python" ]; then
+    echo "FOUT: geen x86_64-venv in $X86_VENV (zie BUILD.md)." >&2
+    exit 1
+  fi
+  arch -x86_64 "$X86_VENV/bin/python" -m PyInstaller -y --clean continuity_bridge.spec
+else
+  pyinstaller -y --clean continuity_bridge.spec
+fi
+
+# Guard: het hoofdprogramma moet echt x86_64 zijn
+if ! lipo -archs "dist/Continuity Bridge.app/Contents/MacOS/Continuity Bridge" | grep -qw x86_64; then
+  echo "FOUT: de gebouwde app is geen x86_64-build." >&2
+  exit 1
+fi
 
 # Guard: weiger een build die terugvalt op Apple's verouderde systeem-Tcl/Tk 8.5.
 # Die crasht gegarandeerd bij opstarten (TkpInit/Tcl_Panic). Als dit triggert, bouw
