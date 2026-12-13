@@ -950,7 +950,7 @@ def detect_ale_ambiguities(ale_path, clip_data):
         parts = line.split("\t")
         if name_idx >= len(parts):
             continue
-        m = re.match(r'\d+-(\S+?)[-_](\d{3})-(\d+)', parts[name_idx])
+        m = re.match(r'\d+-(\S+?)[-_](\d{3,4})-(\d+)', parts[name_idx])
         if not m:
             continue
         row_scene, slate, take = m.group(1), m.group(2), m.group(3)
@@ -1239,7 +1239,7 @@ def process_ale(ale_path, clip_data, log, write_rating=True, notes_col="Auto", r
         # bv. "02-30B-009-01" of "02-34_048-03" (sommige dagen gebruiken een
         # underscore i.p.v. streepje tussen scene en slate) → zoek "048-03"
         if info is None:
-            m_tddos = re.match(r'\d+-(\S+?)[-_](\d{3})-(\d+)', parts[name_idx])
+            m_tddos = re.match(r'\d+-(\S+?)[-_](\d{3,4})-(\d+)', parts[name_idx])
             if m_tddos:
                 row_scene  = m_tddos.group(1)
                 tddos_key  = f"{m_tddos.group(2)}-{m_tddos.group(3).zfill(2)}"
