@@ -5,9 +5,31 @@
 
 const RELEASES = [
   {
+    version: 'v1.5.2',
+    date: { nl: '13 december 2026', en: '13 December 2026', de: '13. Dezember 2026' },
+    latest: true,
+    title: {
+      nl: 'Slatenummers vanaf 1000',
+      en: 'Slate numbers from 1000 up',
+      de: 'Slate-Nummern ab 1000',
+    },
+    groups: [
+      {
+        kind: 'fix',
+        items: [
+          {
+            nl: 'Bij continuïteitsrapporten kwamen notities en sterren van slate <strong>1000 en hoger</strong> niet in de ALE terecht. Dat is opgelost',
+            en: 'With continuity reports, notes and stars for slate <strong>1000 and up</strong> did not end up in the ALE. This is now fixed',
+            de: 'Bei Continuity-Berichten landeten Notizen und Sterne von Slate <strong>1000 und höher</strong> nicht in der ALE. Das ist jetzt behoben',
+          },
+        ],
+      },
+    ],
+  },
+
+  {
     version: 'v1.5.1',
     date: { nl: '28 oktober 2026', en: '28 October 2026', de: '28. Oktober 2026' },
-    latest: true,
     title: {
       nl: 'Licentie verhuizen naar een andere computer',
       en: 'Move your license to another computer',
